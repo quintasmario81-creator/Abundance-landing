@@ -3,26 +3,662 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abundance Landing Page</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Building a Life of Abundance - Transform Your Financial Future in 90 Days</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-dark: #B8941F;
+            --emerald: #2D5F3F;
+            --emerald-light: #3A7852;
+            --cream: #FAF8F3;
+            --charcoal: #2B2B2B;
+            --gray-light: #E8E6E1;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Karla', sans-serif;
+            color: var(--charcoal);
+            background: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Crimson Pro', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--charcoal);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-subheadline {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 500;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--charcoal);
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            animation: fadeIn 1s ease-out 0.6s both;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background: var(--gold-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+        }
+        
+        .price-tag {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            animation: fadeIn 1s ease-out 0.8s both;
+        }
+        
+        .price-tag .old-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-right: 10px;
+        }
+        
+        .price-tag .new-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--emerald);
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .problem-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .problem-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .problem-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--emerald);
+        }
+        
+        /* Included Section */
+        .included-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .included-item {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 5px solid var(--gold);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+        
+        .included-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--emerald);
+        }
+        
+        .included-item ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .included-item ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .included-item ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* Benefits Section */
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%);
+            color: var(--white);
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .benefit-card .number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: 'Crimson Pro', serif;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Guarantee Section */
+        .guarantee-box {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+        
+        .guarantee-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .guarantee-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--white);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+        
+        .faq-item h3 {
+            font-size: 1.4rem;
+            color: var(--emerald);
+            margin-bottom: 12px;
+        }
+        
+        /* Final CTA Section */
+        .final-cta {
+            background: var(--emerald);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .final-cta h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 30px;
+        }
+        
+        .final-cta .cta-button {
+            background: var(--gold);
+            color: var(--charcoal);
+            margin-top: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px;
+            }
+            
+            .container {
+                padding: 60px 20px;
+            }
+            
+            .section {
+                margin-bottom: 60px;
+            }
+            
+            .included-grid,
+            .problem-grid,
+            .benefits-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .guarantee-box {
+                padding: 35px 25px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to Abundance!</h1>
-        <p>Your journey to a richer life starts here.</p>
-    </header>
-    <main>
-        <section>
-            <h2>About Us</h2>
-            <p>We provide resources and support for your personal growth.</p>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">💰 90-Day Transformation Program</div>
+            <h1>Build a Life of Abundance in Just 90 Days</h1>
+            <p class="hero-subheadline">
+                The Complete System to Reprogram Your Mindset, Master Financial Habits, 
+                and Create Multiple Income Streams — Even If You're Starting from Zero
+            </p>
+            <a href="#order" class="cta-button">Get Instant Access Now</a>
+            <div class="price-tag">
+                <span class="old-price">$97</span>
+                <span class="new-price">Only $28</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title">Are You Stuck in These Financial Traps?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="icon">😰</div>
+                    <h3>Living Paycheck to Paycheck</h3>
+                    <p>No matter how hard you work, there's never enough left at the end of the month.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">🔄</div>
+                    <h3>Trading Time for Money</h3>
+                    <p>Your income is capped by the hours in your day, with no path to scale.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">🧠</div>
+                    <h3>Limiting Beliefs</h3>
+                    <p>"Money is hard to get." "I'm not good with finances." These thoughts sabotage your success.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">📉</div>
+                    <h3>Zero Financial Safety Net</h3>
+                    <p>One unexpected expense could derail everything you've built.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">❓</div>
+                    <h3>No Clear Path Forward</h3>
+                    <p>You want to grow wealth but don't know where to start or what steps to take.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">⚖️</div>
+                    <h3>Burned Out</h3>
+                    <p>Working harder isn't working. You're exhausted but no closer to freedom.</p>
+                </div>
+            </div>
         </section>
-        <section>
-            <h2>Contact</h2>
-            <p>If you have questions, feel free to reach out!</p>
+
+        <!-- Solution Section -->
+        <section class="section">
+            <h2 class="section-title">There's a Better Way — And It Starts Today</h2>
+            <div style="max-width: 800px; margin: 0 auto; font-size: 1.15rem; line-height: 1.9;">
+                <p style="margin-bottom: 20px;">
+                    What if I told you that <strong>abundance isn't about working harder</strong> — it's about 
+                    rewiring your brain, engineering automatic systems, and creating assets that work for you?
+                </p>
+                <p style="margin-bottom: 20px;">
+                    The <strong>Building a Life of Abundance</strong> system is a <strong>90-day blueprint</strong> 
+                    backed by neuroscience research from Harvard, Stanford, and leading financial experts.
+                </p>
+                <p>
+                    This isn't theory. It's <strong>8 proven exercises with worksheets, timelines, and measurable results</strong> 
+                    that thousands have used to create their first passive income stream, reprogram limiting beliefs, 
+                    and build financial resilience.
+                </p>
+            </div>
         </section>
-    </main>
+
+        <!-- What's Included -->
+        <section class="section">
+            <h2 class="section-title">What You Get Today</h2>
+            <div class="included-grid">
+                <div class="included-item">
+                    <h3>📖 Complete Theory Guide</h3>
+                    <p><strong>"Building a Life of Abundance"</strong> (12 pages)</p>
+                    <ul>
+                        <li>The Neuropsychology of Wealth</li>
+                        <li>Money as Energy & Scaling Tool</li>
+                        <li>Antifragility: Thriving in Chaos</li>
+                        <li>Engineering Financial Habits</li>
+                        <li>Social Capital & Network Effects</li>
+                        <li>Compound Interest Mastery</li>
+                        <li>Entrepreneurship & Scalability</li>
+                        <li>Sustainable Prosperity & Balance</li>
+                    </ul>
+                </div>
+                <div class="included-item">
+                    <h3>✅ Practical Workbook</h3>
+                    <p><strong>"Practical Exercises"</strong> (8 pages)</p>
+                    <ul>
+                        <li><strong>Exercise 1:</strong> Reprogram Your Mindset (21 Days)</li>
+                        <li><strong>Exercise 2:</strong> Find Your High-Value Problem (14 Days)</li>
+                        <li><strong>Exercise 3:</strong> Make Your First Investment (7 Days)</li>
+                        <li><strong>Exercise 4:</strong> Diversify Income Streams (30 Days)</li>
+                        <li><strong>Exercise 5:</strong> Automate Financial Habits (21 Days)</li>
+                        <li>Plus ready-to-use worksheets & checklists</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px; padding: 40px; background: var(--white); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);">
+                <h3 style="font-size: 1.6rem; color: var(--emerald); margin-bottom: 15px;">🎁 BONUS: Community Access</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Join the exclusive <strong>OldThinks Community</strong> for accountability, support, 
+                    mentorship, and success stories from people on the same journey.
+                </p>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="section">
+            <h2 class="section-title">Your Results After 90 Days</h2>
+            <div class="benefits-list">
+                <div class="benefit-card">
+                    <div class="number">01</div>
+                    <h3>First Income Stream</h3>
+                    <p>$100-$500/month from a new source you created</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="number">02</div>
+                    <h3>Mindset Shift</h3>
+                    <p>Limiting beliefs erased, abundance mindset installed</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="number">03</div>
+                    <h3>Money Working for You</h3>
+                    <p>Investments growing through compound interest</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="number">04</div>
+                    <h3>Automated Systems</h3>
+                    <p>Financial habits running on autopilot</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="number">05</div>
+                    <h3>Clear Direction</h3>
+                    <p>Confidence and clarity on your next major goal</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="number">06</div>
+                    <h3>Life Balance</h3>
+                    <p>Wealth + health + relationships in harmony</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guarantee -->
+        <section class="section">
+            <div class="guarantee-box">
+                <h2>🛡️ 30-Day Money-Back Guarantee</h2>
+                <p>
+                    Try the entire 90-day system risk-free. If you don't see measurable progress in your mindset, 
+                    habits, or income within 30 days, simply email us and we'll refund every penny. 
+                    <strong>No questions asked.</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h3>Is this for beginners or advanced people?</h3>
+                    <p>Both! If you're starting from zero, the exercises guide you step-by-step. If you're advanced, the frameworks help you scale faster.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How long does it take to see results?</h3>
+                    <p>Most people see mindset shifts within 21 days. Income results vary but typically appear within 30-60 days of consistent action.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What format is this?</h3>
+                    <p>Two PDF e-books (20 pages total) that you download instantly. Read on any device, print, or save to your phone.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do I need money to start investing?</h3>
+                    <p>You can start with as little as $50-$100. The exercises show you how to begin regardless of your current situation.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What if I don't have time?</h3>
+                    <p>The exercises require 30 minutes to 2 hours per week. The system is designed for busy people who want maximum results with minimum time investment.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is there support if I get stuck?</h3>
+                    <p>Yes! You get access to the OldThinks community where you can ask questions and get support from both mentors and peers.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2>Your Financial Future Starts With a Decision</h2>
+        <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; line-height: 1.8;">
+            Every day you wait is another day living in the same financial patterns. 
+            <strong>90 days from now, you could have a new income stream, 
+            automated savings, and a completely different relationship with money.</strong>
+        </p>
+        <p style="font-size: 1.1rem; margin-bottom: 20px;">Only $28 — Less than a dinner out.</p>
+        <a href="#order" class="cta-button">Transform Your Life Now</a>
+        <p style="margin-top: 20px; font-size: 0.95rem; opacity: 0.9;">
+            ✓ Instant Download • ✓ 30-Day Guarantee • ✓ Community Access
+        </p>
+    </section>
+
+    <!-- Order Section (Placeholder) -->
+    <div id="order" style="padding: 80px 20px; background: var(--white); text-align: center;">
+        <h2 style="font-size: 2.5rem; color: var(--emerald); margin-bottom: 30px; font-family: 'Crimson Pro', serif;">
+            Get Instant Access Now
+        </h2>
+        <p style="font-size: 1.2rem; margin-bottom: 40px; color: var(--charcoal);">
+            Click the button below to complete your purchase through our secure payment processor
+        </p>
+        
+        <!-- REPLACE THIS LINK WITH YOUR DIGISTORE24 PAYMENT LINK -->
+        <a href="YOUR_DIGISTORE24_LINK_HERE" class="cta-button" style="font-size: 1.3rem; padding: 22px 55px;">
+            Buy Now - $28
+        </a>
+        
+        <p style="margin-top: 30px; font-size: 0.95rem; color: #666;">
+            🔒 Secure payment processed by Digistore24.com
+        </p>
+    </div>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Abundance, Inc.</p>
+        <p>© 2026 OldThinks. All Rights Reserved.</p>
+        <p style="margin-top: 10px;">
+            Contact: <a href="mailto:quintasmario81@gmail.com" style="color: var(--gold); text-decoration: none;">quintasmario81@gmail.com</a>
+        </p>
     </footer>
+
+    <script>
+        // Smooth scroll for CTA buttons
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
